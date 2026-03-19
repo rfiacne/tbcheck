@@ -1,0 +1,23 @@
+{
+  "skill_name": "tbcheck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我运行一次 SIPF 投保报送情况巡检",
+      "expected_output": "正确执行巡检脚本并报告结果",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "查看最近的巡检日志",
+      "expected_output": "读取并展示 logs 目录下的日志文件内容",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "巡检报错了，帮我看看是什么问题",
+      "expected_output": "查看错误快照和日志，分析问题原因",
+      "files": []
+    }
+  ]
+}
