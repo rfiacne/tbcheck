@@ -263,12 +263,10 @@ class AuthManager:
 
                     # OCR识别
                     import ddddocr
-                    ocr = ddddocr.DdddOcr(show_ad=False)
+                    ocr = ddddocr.DdddOcr(show_ad=False, beta=True)  # 使用 Beta 模型
                     ocr_result = ocr.classification(captcha_bytes)
                     logger.info(f"[诊断] OCR识别结果: '{ocr_result}'")
 
-                    # 保存验证码图片用于调试
-                    self._save_captcha_image(captcha_bytes, ocr_result)
 
                     # 获取验证码输入框
                     input_frame, input_locator = self._find_element_in_frames(captcha_input_selector)
@@ -283,6 +281,11 @@ class AuthManager:
 
                     # 尝试多种方式填入验证码
                     fill_success = self._fill_with_events(input_locator, ocr_result, captcha_input_selector)
+                    # 异步保存验证码图片用于调试（不阻塞登录流程）
+                    try:
+                        self._save_captcha_image(captcha_bytes, ocr_result)
+                    except Exception as save_err:
+                        logger.warning(f"[诊断] 保存验证码图片失败：{save_err}")
 
                     if not fill_success:
                         logger.error("[诊断] 验证码填入失败!")
